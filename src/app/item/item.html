@@ -1,0 +1,314 @@
+<main>
+
+  <!-- CABEÇALHO DA OBRA -->
+  <section class="container-cinza">
+
+    <div class="cabecalho-obra">
+
+      <img
+        [src]="obra.capa"
+        [alt]="obra.nome">
+
+      <div>
+
+        <h1>{{ obra.nome }}</h1>
+
+        <p>
+          <strong>Status:</strong>
+          {{ obra.status }}
+        </p>
+
+        <p>
+          <strong>Tipo:</strong>
+          {{ obra.tipo }}
+        </p>
+
+        <div class="botoes-acoes">
+
+          <button
+            class="btn-volume"
+            (click)="abrirModalVolume()">
+            Adicionar Volume
+          </button>
+
+          <button
+            class="btn-especial"
+            (click)="abrirModalEspecial()">
+            Volume Especial
+          </button>
+
+        </div>
+
+        <!-- Barra de progresso -->
+
+        <div class="progresso-container">
+
+          <div class="progresso-topo">
+
+            <span>
+
+              {{ getQuantidadePossuidos() }}
+              /
+              {{ obra.volumes.length }}
+              volumes
+
+            </span>
+
+            <span class="progresso-porcentagem">
+
+              {{ getPercentualColecao().toFixed(0) }}%
+
+            </span>
+
+          </div>
+
+          <div class="barra-progresso">
+
+            <div
+              class="barra-preenchida"
+              [style.width.%]="getPercentualColecao()">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VOLUMES -->
+
+  @if (obra.volumes.length > 0) {
+
+  <section class="container-cinza">
+
+    <h2>Volumes</h2>
+
+    <div class="grid-volumes">
+
+      @for (volume of obra.volumes; track $index) {
+
+        <div class="card-volume">
+
+            <img
+                [src]="volume.capa"
+                alt="Volume">
+
+            <p>
+                Volume {{ volume.numero }}
+            </p>
+
+            <div class="acoes-volume">
+
+              <button
+                class="btn-editar-volume"
+                (click)="editarVolume(volume, $index)">
+                ✏
+              </button>
+
+              <button
+                class="btn-possui"
+                [class.possui]="volume.possui"
+                (click)="togglePossui(volume)">
+                ★
+              </button>
+
+              <button
+                class="btn-excluir-volume"
+                (click)="excluirVolume($index)">
+                🗑
+              </button>
+
+            </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  }
+
+  <!-- VOLUMES ESPECIAIS -->
+
+  @if (obra.volumesEspeciais.length > 0) {
+
+  <section class="container-cinza">
+
+    <h2>Volumes Especiais</h2>
+
+    <div class="grid-volumes">
+
+      @for (volume of obra.volumesEspeciais; track $index) {
+
+        <div class="card-volume">
+
+            <img
+                [src]="volume.capa"
+                alt="Volume Especial">
+
+            <p>
+                Volume {{ volume.numero }}
+                -
+                {{ volume.nomeEspecial }}
+            </p>
+
+            <div class="acoes-volume">
+
+              <button
+                class="btn-editar-volume"
+                (click)="editarEspecial(volume, $index)">
+                ✏
+              </button>
+
+              <button
+                class="btn-possui"
+                [class.possui]="volume.possui"
+                (click)="alternarPossuiEspecial($index)">
+                ★
+              </button>
+
+              <button
+                class="btn-excluir-volume"
+                (click)="excluirEspecial($index)">
+                🗑
+              </button>
+
+            </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  }
+
+</main>
+
+<!-- MODAL VOLUME -->
+
+@if (mostrarModalVolume) {
+
+<div class="overlay">
+
+  <div class="modal">
+
+    <h2>
+      {{ editandoVolume ? 'Editar Volume' : 'Novo Volume' }}
+    </h2>
+
+    <label>Capa *</label>
+
+    <input
+      type="file"
+      accept="image/*"
+      (change)="selecionarCapaVolume($event)">
+
+    @if (novoVolume.capa) {
+
+    <img
+      [src]="novoVolume.capa"
+      class="preview-capa">
+
+    }
+
+    <label>Número *</label>
+
+    <input
+      type="number"
+      [(ngModel)]="novoVolume.numero">
+
+    <button
+      class="btn-salvar"
+      (click)="criarVolume()">
+
+      {{
+        editandoVolume
+          ? 'Atualizar'
+          : 'Salvar'
+      }}
+
+    </button>
+
+    <button
+      class="btn-cancelar"
+      (click)="fecharModalVolume()">
+      Cancelar
+    </button>
+
+  </div>
+
+</div>
+
+}
+
+<!-- MODAL ESPECIAL -->
+
+@if (mostrarModalEspecial) {
+
+<div class="overlay">
+
+  <div class="modal">
+
+    <h2>
+      {{ editandoEspecial ? 'Editar Volume Especial' : 'Volume Especial' }}
+    </h2>
+
+    <label>Capa *</label>
+
+    <input
+      type="file"
+      accept="image/*"
+      (change)="selecionarCapaEspecial($event)">
+
+    @if (novoEspecial.capa) {
+
+    <img
+      [src]="novoEspecial.capa"
+      class="preview-capa">
+
+    }
+
+    <label>Número *</label>
+
+    <input
+      type="number"
+      [(ngModel)]="novoEspecial.numero">
+
+    <label>Nome *</label>
+
+    <input
+      type="text"
+      [(ngModel)]="novoEspecial.nomeEspecial">
+
+    <button
+      class="btn-salvar"
+      (click)="criarEspecial()">
+
+      {{
+        editandoEspecial
+          ? 'Atualizar'
+          : 'Salvar'
+      }}
+
+    </button>
+
+    <button
+      class="btn-cancelar"
+      (click)="fecharModalEspecial()">
+      Cancelar
+    </button>
+
+  </div>
+
+</div>
+
+}

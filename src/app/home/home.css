@@ -1,0 +1,359 @@
+main {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ========================================= */
+/* CONTAINERS */
+/* ========================================= */
+
+.container-cinza {
+  width: 1400px;
+  min-height: 320px;
+
+  background-color: #2a2a2a;
+  border-radius: 12px;
+
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.titulo-secao {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+/* ========================================= */
+/* ÁREA DOS CARDS */
+/* ========================================= */
+
+.cards {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ========================================= */
+/* CARD ADICIONAR */
+/* ========================================= */
+
+.card-adicionar {
+  width: 180px;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: transform 0.2s ease;
+}
+
+.card-adicionar:hover {
+  transform: translateY(-4px);
+}
+
+.imagem-adicionar {
+  width: 180px;
+  height: 240px;
+
+  background-color: #1f1f1f;
+
+  border: 2px dashed #8a2be2;
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #8a2be2;
+  font-size: 90px;
+  font-weight: bold;
+
+  transition: all 0.2s ease;
+}
+
+.imagem-adicionar:hover {
+  background-color: #252525;
+  border-color: #5c4dff;
+  color: #5c4dff;
+}
+
+.card-adicionar p {
+  margin-top: 15px;
+
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* ========================================= */
+/* TELA ADICIONAR */
+/* ========================================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.75);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+}
+
+.modal {
+  width: 550px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #232323,
+      #2e2e2e
+    );
+
+  border-radius: 18px;
+
+  position: relative;
+
+  padding: 30px;
+
+  color: white;
+}
+
+.modal::before {
+  content: '';
+
+  position: absolute;
+
+  inset: -2px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #007bff,
+      #8a2be2,
+      #ff4df3
+    );
+
+  z-index: -1;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.btn-fechar {
+  background: none;
+  border: none;
+
+  color: white;
+
+  font-size: 24px;
+
+  cursor: pointer;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-body input,
+.modal-body select {
+  background: #1f1f1f;
+
+  color: white;
+
+  border: 1px solid #444;
+
+  border-radius: 8px;
+
+  padding: 10px;
+}
+
+.preview-container {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 10px;
+}
+
+.preview-capa {
+  width: 120px;
+  height: 160px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+
+  border: 2px solid #8a2be2;
+}
+
+/* ========================================= */
+/* CARD DE ITENS */
+/* ========================================= */
+
+.card-item {
+  width: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  cursor: pointer;
+  transition: .2s;
+}
+
+.card-item img {
+  width: 180px;
+  height: 240px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  transition: 0.2s;
+}
+
+.card-item img:hover {
+  transform: scale(1.03);
+}
+
+.card-item p {
+  margin-top: 12px;
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+.modal-footer {
+  margin-top: 20px;
+
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-salvar {
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 10px;
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  background: linear-gradient(
+    90deg,
+    #007bff,
+    #8a2be2,
+    #ff4df3
+  );
+
+  transition: 0.2s;
+}
+
+.btn-salvar:hover {
+  transform: translateY(-2px);
+}
+
+.modal-body textarea {
+  background: #1f1f1f;
+
+  color: white;
+
+  border: 1px solid #444;
+
+  border-radius: 8px;
+
+  padding: 10px;
+
+  resize: vertical;
+}
+
+/* ========================================= */
+/* TELA DE EXCLUSÃO */
+/* ========================================= */
+
+.card-imagem {
+  position: relative;
+}
+
+.acoes-card {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  display: flex;
+  gap: 6px;
+
+  opacity: 0;
+
+  transition: .2s;
+}
+
+.card-imagem:hover .acoes-card {
+  opacity: 1;
+}
+
+.btn-card {
+  border: none;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(6px);
+
+  background: rgba(0,0,0,.7);
+
+  color: white;
+}
+
+.editar:hover {
+  background: #007bff;
+}
+
+.excluir:hover {
+  background: #dc3545;
+}
+
+/* teste */
+
+.card-item {
+  cursor: pointer;
+}
+
+.card-item:hover {
+  transform: translateY(-4px);
+}
+
+.card-imagem img {
+  cursor: pointer;
+}

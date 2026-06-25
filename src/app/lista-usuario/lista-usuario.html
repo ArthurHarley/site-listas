@@ -1,0 +1,145 @@
+<main>
+
+  <!-- CABEÇALHO DA LISTA -->
+
+  <section class="container-cinza">
+
+    <div class="cabecalho-lista">
+
+      <img
+        [src]="lista.capa"
+        [alt]="lista.nome">
+
+      <div class="info-lista">
+
+        <h1>{{ lista.nome }}</h1>
+
+        <p>
+          {{ lista.descricao }}
+        </p>
+
+        <button
+          class="btn-adicionar"
+          (click)="abrirModalAdicionar()">
+
+          Adicionar na Lista
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- OBRAS DA LISTA -->
+
+  <section class="container-cinza">
+
+    <h2>Obras da Lista</h2>
+
+    @if (obrasDaLista.length === 0) {
+
+      <p>
+        Nenhuma obra adicionada ainda.
+      </p>
+
+    }
+
+    <div class="grid-obras">
+
+      @for (obra of obrasDaLista; track obra.id) {
+
+      <div
+        class="card-obra"
+        [class.completa]="obraCompleta(obra)"
+        (click)="abrirObra(obra.id)">
+
+        <img
+          [src]="obra.capa"
+          [alt]="obra.nome">
+
+        <p>
+          {{ obra.nome }}
+        </p>
+
+        <div class="barra-progresso">
+
+          <div
+            class="barra-preenchida"
+            [style.width.%]="getPercentualObra(obra)">
+          </div>
+
+        </div>
+
+        <button
+          class="btn-remover-lista"
+          (click)="
+            $event.stopPropagation();
+            removerDaLista(obra.id)
+          ">
+
+          Remover da Lista
+
+        </button>
+
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- MODAL ADICIONAR OBRA -->
+
+@if (mostrarModalAdicionar) {
+
+<div class="overlay">
+
+  <div class="modal">
+
+    <h2>
+      Adicionar Obra
+    </h2>
+
+    <div class="lista-obras-modal">
+
+      @for (
+        obra of obrasDisponiveis;
+        track obra.id
+      ) {
+
+      <div
+        class="obra-modal"
+        (click)="adicionarObraNaLista(obra)">
+
+        <img
+          [src]="obra.capa"
+          [alt]="obra.nome">
+
+        <span>
+          {{ obra.nome }}
+        </span>
+
+      </div>
+
+      }
+
+    </div>
+
+    <button
+      class="btn-fechar-modal"
+      (click)="fecharModalAdicionar()">
+
+      Fechar
+
+    </button>
+
+  </div>
+
+</div>
+
+}

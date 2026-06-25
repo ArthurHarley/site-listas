@@ -1,0 +1,33 @@
+/* navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 30px 30px;
+
+  background: linear-gradient(90deg, #007bff, #8a2be2, #ff4df3);
+
+  color: white;
+}
+
+/* links */
+.nav-left a {
+  margin-right: 20px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.nav-left a:hover {
+  opacity: 0.7;
+}
+
+/* logo */
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+}

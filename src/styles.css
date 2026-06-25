@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+/* remove espaçamento padrão do navegador */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* define o tema */
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}

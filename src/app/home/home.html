@@ -1,0 +1,277 @@
+<main>
+
+  <!-- LISTAS -->
+  <section class="container-cinza">
+
+    <h2 class="titulo-secao">Minhas listas</h2>
+
+    <div class="cards">
+
+      <div
+        class="card-adicionar"
+        (click)="abrirModalLista()">
+
+        <div class="imagem-adicionar">
+          +
+        </div>
+
+        <p>Nova Lista</p>
+
+      </div>
+
+      @for (lista of listas; track lista.id) {
+
+      <div class="card-item" (click)="abrirLista(lista.id)">
+
+        <div class="card-imagem">
+
+          <img
+            [src]="lista.capa"
+            [alt]="lista.nome">
+
+          <div class="acoes-card">
+
+            <button
+              class="btn-card editar"
+              (click)="$event.stopPropagation(); editarLista(lista)">
+              ✏
+            </button>
+
+            <button
+              class="btn-card excluir"
+              (click)="$event.stopPropagation(); excluirLista(lista.id)">
+              🗑
+            </button>
+
+          </div>
+
+        </div>
+
+        <p>{{ lista.nome }}</p>
+
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- OBRAS -->
+  <section class="container-cinza">
+
+    <h2 class="titulo-secao">Minhas obras</h2>
+
+    <div class="cards">
+
+      <div
+        class="card-adicionar"
+        (click)="abrirModalObra()">
+
+        <div class="imagem-adicionar">
+          +
+        </div>
+
+        <p>Nova Obra</p>
+
+      </div>
+
+      @for (obra of obras; track obra.id) {
+
+      <div class="card-item" (click)="abrirObra(obra.id)">
+
+        <div class="card-imagem">
+
+          <img
+            [src]="obra.capa"
+            [alt]="obra.nome">
+
+          <div class="acoes-card">
+
+            <button
+              class="btn-card editar"
+              (click)="$event.stopPropagation(); editarObra(obra)">
+              ✏
+            </button>
+
+            <button
+              class="btn-card excluir"
+              (click)="$event.stopPropagation(); excluirObra(obra.id)">
+              🗑
+            </button>
+
+          </div>
+
+        </div>
+
+        <p>{{ obra.nome }}</p>
+
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- MODAL OBRA -->
+
+@if (mostrarModalObra) {
+
+<div class="overlay">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <h2>
+        {{ editandoObra ? 'Editar Obra' : 'Nova Obra' }}
+      </h2>
+
+      <button
+        class="btn-fechar"
+        (click)="fecharModalObra()">
+        ✕
+      </button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <label>Nome da obra *</label>
+
+      <input
+        type="text"
+        [(ngModel)]="novaObra.nome"
+        placeholder="Digite o nome da obra">
+
+      <label>Capa</label>
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="selecionarCapaObra($event)"
+      >
+
+      @if (novaObra.capa) {
+      <div class="preview-container">
+        <img
+          [src]="novaObra.capa"
+          alt="Prévia da capa"
+          class="preview-capa">
+      </div>
+      }
+
+      <label>Status</label>
+
+      <select [(ngModel)]="novaObra.status">
+        <option>Em produção</option>
+        <option>Finalizada</option>
+        <option>Em hiato</option>
+        <option>Cancelada</option>
+      </select>
+
+      <label>Tipo</label>
+
+      <select [(ngModel)]="novaObra.tipo">
+        <option>Mangá</option>
+        <option>Light Novel</option>
+        <option>Quadrinho</option>
+        <option>Webtoon</option>
+        <option>Manhwa</option>
+        <option>Outros</option>
+      </select>
+
+      <div class="modal-footer">
+
+        <button
+          class="btn-salvar"
+          (click)="criarObra()">
+          {{ editandoObra ? 'Atualizar' : 'Salvar' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+}
+
+<!-- MODAL LISTA -->
+
+@if (mostrarModalLista) {
+
+<div class="overlay">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <h2>
+        {{ editandoLista ? 'Editar Lista' : 'Nova Lista' }}
+      </h2>
+
+      <button
+        class="btn-fechar"
+        (click)="fecharModalLista()">
+        ✕
+      </button>
+
+    </div>
+
+    <div class="modal-body">
+
+      <label>Nome da lista *</label>
+
+      <input
+        type="text"
+        [(ngModel)]="novaLista.nome"
+        placeholder="Digite o nome da lista">
+
+      <label>Imagem da lista</label>
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="selecionarCapaLista($event)"
+      >
+
+      @if (novaLista.capa) {
+      <div class="preview-container">
+        <img
+          [src]="novaLista.capa"
+          alt="Prévia da imagem"
+          class="preview-capa">
+      </div>
+      }
+
+      <label>Descrição</label>
+
+      <textarea
+        rows="4"
+        [(ngModel)]="novaLista.descricao"
+        placeholder="Descrição opcional">
+      </textarea>
+
+      <div class="modal-footer">
+
+        <button
+          class="btn-salvar"
+          (click)="criarLista()">
+          {{ editandoLista ? 'Atualizar' : 'Salvar' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+}

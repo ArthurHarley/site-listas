@@ -1,0 +1,299 @@
+main {
+
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 40px;
+}
+
+.container-cinza {
+
+  width: 1400px;
+
+  background: #2a2a2a;
+
+  border-radius: 12px;
+
+  padding: 25px;
+
+  color: white;
+
+  box-sizing: border-box;
+}
+
+.cabecalho-lista {
+
+  display: flex;
+
+  gap: 30px;
+}
+
+.cabecalho-lista img {
+
+  width: 220px;
+  height: 300px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+}
+
+.info-lista {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.info-lista h1 {
+
+  font-size: 40px;
+
+  margin: 0;
+}
+
+.info-lista p {
+
+  font-size: 18px;
+
+  color: #d0d0d0;
+
+  max-width: 800px;
+}
+
+.btn-adicionar {
+
+  width: fit-content;
+
+  margin-top: 15px;
+
+  border: none;
+
+  padding: 14px 24px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #8a2be2,
+    #5c4dff
+  );
+
+  transition: .2s;
+}
+
+.btn-adicionar:hover {
+
+  transform: translateY(-2px);
+}
+
+.grid-obras {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 25px;
+
+  margin-top: 20px;
+}
+
+.card-obra {
+
+  width: 180px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: .2s;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+}
+
+.card-obra:hover {
+
+  transform: translateY(-4px);
+
+}
+
+.card-obra img {
+
+  width: 180px;
+
+  height: 240px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+}
+
+.card-obra p {
+
+  margin-top: 10px;
+
+  font-weight: bold;
+}
+
+.overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,.75);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.modal {
+
+  width: 700px;
+
+  max-height: 80vh;
+
+  overflow-y: auto;
+
+  background: #2a2a2a;
+
+  padding: 25px;
+
+  border-radius: 12px;
+
+  color: white;
+}
+
+.lista-obras-modal {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.obra-modal {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 10px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.obra-modal:hover {
+
+  background: rgba(
+    255,
+    255,
+    255,
+    .05
+  );
+}
+
+.obra-modal img {
+
+  width: 60px;
+
+  height: 80px;
+
+  object-fit: cover;
+
+  border-radius: 6px;
+}
+
+.btn-fechar-modal {
+
+  margin-top: 20px;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.btn-remover-lista {
+
+  margin-top: 12px;
+
+  width: 100%;
+
+  padding: 10px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  background: #c0392b;
+
+  color: white;
+
+  font-weight: bold;
+
+  transition: .2s;
+}
+
+.btn-remover-lista:hover {
+
+  background: #e74c3c;
+
+}
+
+.card-obra.completa {
+
+  border: 3px solid #ffd700;
+
+  border-radius: 18px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 0 18px rgba(
+      255,
+      215,
+      0,
+      0.35
+    );
+
+}
+
+.card-obra.completa img {
+
+  border-radius: 10px;
+
+}
